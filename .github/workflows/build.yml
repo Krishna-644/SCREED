@@ -1,0 +1,11 @@
+name: Build
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Signed with a throwaway key, so this only shows that the code builds. Releases are signed by hand.
+      - run: ./build.sh
